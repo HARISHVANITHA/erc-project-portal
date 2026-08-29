@@ -1,0 +1,43 @@
+/**
+ * Design tokens for the X10THINK / Dynamiq ERC portal.
+ *
+ * Palette derived from the company's actual subject matter - geotechnical
+ * site investigation (borehole logs, soil strata, survey instruments) -
+ * rather than a generic corporate blue or a default AI-page palette:
+ *
+ *   --ink        deep survey-ledger navy: sidebar, headers, primary text
+ *   --survey     blueprint/instrument blue: interactive elements, links, focus
+ *   --quarry     cool light neutral (not warm cream): page background
+ *   --paper      card/surface white
+ *   --ochre      soil/mineral amber: PENDING / FOLLOWING_UP / CONFIRMED states
+ *   --moss       core-sample green: COMPLETE / ACTIVE / success states
+ *   --rust       fired-clay red: CLOSED / error / destructive states
+ *   --line       hairline border grey
+ */
+:root {
+  --ink: #1b2b3a;
+  --ink-soft: #2a3f52;
+  --survey: #2f5d75;
+  --survey-light: #eaf1f4;
+  --quarry: #eceae3;
+  --paper: #ffffff;
+  --ochre: #b8862d;
+  --ochre-light: #f7ecd8;
+  --moss: #4c7a5e;
+  --moss-light: #e7f0ea;
+  --rust: #b4472a;
+  --rust-light: #f8e9e4;
+  --line: #d9dad2;
+  --text: #202b33;
+  --text-muted: #5b6a72;
+
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --sidebar-width: 264px;
+
+  --shadow-card: 0 1px 2px rgba(27, 43, 58, 0.06), 0 1px 1px rgba(27, 43, 58, 0.04);
+}

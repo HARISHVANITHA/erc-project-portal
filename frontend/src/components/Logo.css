@@ -1,0 +1,39 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.logo__primary {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+}
+
+.logo__secondary {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.logo--light .logo__primary {
+  color: var(--ink);
+}
+.logo--light .logo__secondary {
+  color: var(--text-muted);
+}
+
+.logo--dark .logo__primary {
+  color: #ffffff;
+}
+.logo--dark .logo__secondary {
+  color: #a9b7c2;
+}

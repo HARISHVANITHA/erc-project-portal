@@ -1,0 +1,73 @@
+# Reference deployment for a single-host / staging setup. For a larger
+# production deployment, MySQL would typically be a managed service (RDS,
+# Cloud SQL, etc.) rather than a container - swap the mysql service out for
+# DB_URL/DB_USERNAME/DB_PASSWORD pointing at that instead; nothing else changes.
+#
+# Usage:
+#   cp .env.deploy.example .env.deploy
+#   # fill in real values in .env.deploy
+#   docker compose --env-file .env.deploy up -d --build
+
+services:
+  mysql:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: x10think_erc
+      MYSQL_USER: erc_app
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    # Not exposed to the host by default - only `backend` needs to reach it,
+    # over the compose-internal network. Uncomment for local debugging only.
+    # ports:
+    #   - "3306:3306"
+
+  backend:
+    build:
+      context: ./backend
+    restart: unless-stopped
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      DB_URL: jdbc:mysql://mysql:3306/x10think_erc?useSSL=false&serverTimezone=UTC
+      DB_USERNAME: erc_app
+      DB_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+      UPLOAD_DIR: /var/lib/erc-portal/uploads
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS}
+    volumes:
+      - uploads_data:/var/lib/erc-portal/uploads
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8080/api/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL}
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
+volumes:
+  mysql_data:
+  # Quotation PDFs. Back this up like any other production data - it is the
+  # only copy (spec section 38: no filesystem path is ever duplicated
+  # elsewhere, the `documents` table only stores a reference into this volume).
+  uploads_data:

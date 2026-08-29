@@ -1,0 +1,36 @@
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+}
+
+.status-badge--ochre {
+  background: var(--ochre-light);
+  color: var(--ochre);
+  border-color: color-mix(in srgb, var(--ochre) 30%, transparent);
+}
+
+.status-badge--moss {
+  background: var(--moss-light);
+  color: var(--moss);
+  border-color: color-mix(in srgb, var(--moss) 30%, transparent);
+}
+
+.status-badge--rust {
+  background: var(--rust-light);
+  color: var(--rust);
+  border-color: color-mix(in srgb, var(--rust) 30%, transparent);
+}
+
+.status-badge--survey {
+  background: var(--survey-light);
+  color: var(--survey);
+  border-color: color-mix(in srgb, var(--survey) 30%, transparent);
+}

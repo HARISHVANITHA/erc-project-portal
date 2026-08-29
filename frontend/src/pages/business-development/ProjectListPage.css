@@ -1,0 +1,91 @@
+.project-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.project-table th {
+  text-align: left;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--quarry);
+}
+
+.project-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+
+.project-table tr:last-child td {
+  border-bottom: none;
+}
+
+.project-table__link {
+  color: var(--survey);
+  font-size: 13px;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.project-table__link:hover {
+  text-decoration: underline;
+}
+
+.project-list__error {
+  background: var(--rust-light);
+  color: var(--rust);
+  border: 1px solid color-mix(in srgb, var(--rust) 30%, transparent);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+/* Section headers used on the Project page (For Confirmation / Current Project) */
+.project-section {
+  margin-bottom: 32px;
+}
+
+.project-section__title {
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+
+/* Overflow protection on small screens, per spec section 32 */
+@media (max-width: 700px) {
+  .project-table-wrap {
+    overflow-x: auto;
+  }
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.project-table__submit {
+  background: var(--moss);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.project-table__submit:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.project-table__submit:disabled {
+  opacity: 0.6;
+}

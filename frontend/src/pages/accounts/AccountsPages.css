@@ -1,0 +1,45 @@
+.amount-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.amount-actions__pending,
+.amount-actions__complete {
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.amount-actions__pending {
+  background: var(--ochre-light);
+  color: var(--ochre);
+}
+
+.amount-actions__complete {
+  background: var(--moss);
+  color: #fff;
+}
+
+.amount-actions__pending:disabled,
+.amount-actions__complete:disabled {
+  opacity: 0.6;
+}
+
+.payment-detail-toggle {
+  background: none;
+  border: none;
+  color: var(--survey);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 0;
+  text-decoration: underline;
+}
+
+.payment-detail {
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+}

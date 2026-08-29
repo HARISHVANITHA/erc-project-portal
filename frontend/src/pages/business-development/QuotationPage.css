@@ -1,0 +1,114 @@
+.quotation-form {
+  max-width: 720px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 28px;
+  box-shadow: var(--shadow-card);
+}
+
+.quotation-form__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.quotation-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.quotation-form__field--full {
+  grid-column: 1 / -1;
+}
+
+.quotation-form__field label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.quotation-form__field input[type='text'],
+.quotation-form__field input[type='email'],
+.quotation-form__field input:not([type]),
+.quotation-form__field select {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 14px;
+  background: var(--paper);
+  font-family: inherit;
+}
+
+.quotation-form__field input:focus,
+.quotation-form__field select:focus {
+  border-color: var(--survey);
+}
+
+.quotation-form__error {
+  color: var(--rust);
+  font-size: 12px;
+}
+
+.quotation-form__filename {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.quotation-form__banner {
+  margin: 20px 0 0;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+}
+
+.quotation-form__banner--error {
+  background: var(--rust-light);
+  color: var(--rust);
+  border: 1px solid color-mix(in srgb, var(--rust) 30%, transparent);
+}
+
+.quotation-form__banner--success {
+  background: var(--moss-light);
+  color: var(--moss);
+  border: 1px solid color-mix(in srgb, var(--moss) 30%, transparent);
+}
+
+.quotation-form__link {
+  background: none;
+  border: none;
+  color: var(--moss);
+  text-decoration: underline;
+  font-size: 13px;
+  padding: 0;
+}
+
+.quotation-form__submit {
+  margin-top: 20px;
+  background: var(--ink);
+  color: #fff;
+  border: none;
+  padding: 12px 28px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.quotation-form__submit:hover:not(:disabled) {
+  background: var(--ink-soft);
+}
+
+.quotation-form__submit:disabled {
+  opacity: 0.6;
+}
+
+@media (max-width: 700px) {
+  .quotation-form__grid {
+    grid-template-columns: 1fr;
+  }
+}
